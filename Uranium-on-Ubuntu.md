@@ -11,4 +11,5 @@ On Ubuntu, the following packages are needed:
 * qml-module-qtquick-layouts >= 5.4.0
 * qml-module-qtquick-window2 >= 5.4.0
 * pyqt5-dev-tools 
+* python3-pyqt5.qtopengl 
 
