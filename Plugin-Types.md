@@ -12,7 +12,7 @@ All plugins must have meta data, which is read from the __init__.py file of the 
 A number of objects can be inside this JSON which provides certain meta data.
 'plugin' -> General meta data of the plugin. Can contain name, author, version and description.
 
-### Plugin Types
+# Plugin Types
 ## Views
 Views are responsible for displaying Scene information to the user. An example of this type is the MeshView, which displays all mesh data in the scene as polygon objects. It is also capable of highlighting overhang (based on preferences).
 
@@ -53,14 +53,14 @@ Here be dragons at the moment. Currently kinda hardcoded, this will undergo chan
 ## Mesh Handlers
 In most cases if you want to support a new file type, you will need to use 2 plugins; one for writing, the other for reading. 
 
-# Mesh writer
+### Mesh writer
 Writes a single extension type to file. Must implement:
 
     def write(self, file_name, storage_device, mesh_data)
 
 As mentioned in the storage device section, this is hardcoded to be local for the moment.
 
-# Mesh reader
+### Mesh reader
 Loads a single extension type from file. Must implement:
 
     read(self, file_name, storage_device):
