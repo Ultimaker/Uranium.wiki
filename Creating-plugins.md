@@ -20,3 +20,10 @@ Example:
     }
 
 Apart from that, every type returned by register can also have its own object in the meta data. For instance, if the plugin is a view, the meta data can have a "view" object, which can have fields such as "name", "view_panel" and "visible".
+
+    "view": 
+    {
+        "name": "Hello world view",
+        "view_panel": "HelloWorld.qml",
+        "visible": False
+    }
