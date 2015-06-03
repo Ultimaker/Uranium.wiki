@@ -1,1 +1,0 @@
-Schematic overview of Uranium
