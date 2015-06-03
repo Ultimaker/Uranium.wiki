@@ -9,4 +9,14 @@ A plugin can have multiple types and thus multiple objects.
 
 ## Meta data
 The meta data is formed by a json, which holds multiple json objects. It must always have a 'plugin' object, which needs to have the following fields "name", "author", "version" and "description". 
+Example:
+
+    "plugin": 
+    {
+        "name": "Hello world",
+        "author": "John Doe",
+        "version": "0.1",
+        "description": "This is my first plugin!"
+    }
+
 Apart from that, every type returned by register can also have its own object in the meta data. For instance, if the plugin is a view, the meta data can have a "view" object, which can have fields such as "name", "view_panel" and "visible".
