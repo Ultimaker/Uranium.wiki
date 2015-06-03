@@ -32,4 +32,17 @@ The following meta data options are available for tools:
             "tool_panel": "QML file with extra options (optional)"
     }
 
- 
+## Extentions
+Extentions are plugins that enable certain operations that are not quite tools but do require some form of user action to be activated. A good example of this is the UpdateChecker plugin. Although it does automatically check for a new version, it requires user action before a new version is downloaded. Extensions are able to add menu items to the extensions dropdown menu in the top bar. Note that a single extension can add multiple items, which are grouped by the name of the extension that added them. 
+You can add a new option to the menu by using:
+
+    self.addMenuItem(text_of_menu_item, function_that_is_activated)
+
+## Backend
+Only a single backend plugin should be active at any given time. The backend plugin is responsible for all communication of uranium with a stand alone service that does "the heavy lifting". In the case of Cura, this is the CuraEngine, which is responsible for the slicing of objects.
+The backend uses sockets to communicate with the executable and is assumed to use libArcus, which in turn depends on ProtoBuff. 
+
+## Loggers
+Loggers are plugin types that handle the logging events of the GUI. Uranium has two logging plugins; ConsoleLogging and FileLogging. The logging has 4 types of verbosity; "e" (error) , "i"(info), "d"(debug) and "w"(warning).
+The reason why this is done with plugins is to enable easy dis/enabling of logging and the potential to add remote logging if this is required in a later stage.
+
