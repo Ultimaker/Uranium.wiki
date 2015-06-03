@@ -33,3 +33,13 @@ If we continue with our hello world example, which at least needs to have a view
 
     def register(app):
         return { "view": HelloWorldView() }
+
+## Translation
+Uranium has a built in translation system. It is possible for plugins to register the strings that they use, so they can be translated. 
+
+    from UM.i18n import i18nCatalog
+    i18n_catalog = i18nCatalog('plugins')
+    print(i18n_catalog.i18n("Hello world!"))
+    print(i18n_catalog.i18nc("Hello world text", "Hello World!"))
+
+This can and should also be used in the meta data of plugins. Types do not need to be registered in such a way, as this information is not directly exposed to the user.
