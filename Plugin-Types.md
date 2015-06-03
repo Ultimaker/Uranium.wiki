@@ -2,10 +2,10 @@ Uranium has a number of different plugin types. This page tries to give a short 
 
 ### Translation
 Plugin translation can be done by using:
-`from UM.i18n import i18nCatalog`
-`i18n_catalog = i18nCatalog("uranium") # can also be "cura" or any other type.`
 
-`i18n_catalog.i18nc(translation_hint, text_to_be_translated)`
+    from UM.i18n import i18nCatalog
+    i18n_catalog = i18nCatalog("uranium") #can also be "cura" or any other type.
+    i18n_catalog.i18nc(translation_hint, text_to_be_translated)
 
 ### Meta data
 All plugins must have meta data, which is read from the __init__.py file of the plugin. Uranium assumes that there is a getMetaData() function for each plugin which returns a JSON dict. 
