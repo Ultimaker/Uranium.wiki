@@ -1,6 +1,6 @@
 This tutorial will walk you through all the steps to required to write a basic plugin. It assumes that you've already installed Uranium with a working application layer (such as Cura).
 
-## The basics
+# The basics
 Uranium has an extensive plugin system that enables third party developers to add new features to applications created with it. Some of the basic functionality (such as loading stl files, logging, etc) of Uranium is already a plugin.
 
 A plugin is a single folder inside the plugin directory of the application, which must contain a __init__.py file, which in turn must contain both a `getMetaData()` and a `register(app)` function. The get metaData must return a JSON dict. The register function is called by the application when it tries to enable the plugin. It is assumed to return a dict with types (strings) paired to objects. 
@@ -27,3 +27,9 @@ Apart from that, every type returned by register can also have its own object in
         "view_panel": "HelloWorld.qml",
         "visible": False
     }
+
+## Registering
+If we continue with our hello world example, which at least needs to have a view. The register function is quite simple, as it only needs to return a single entry.
+
+    def register(app):
+        return { "view": HelloWorldView() }
