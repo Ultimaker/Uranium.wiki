@@ -8,7 +8,7 @@ A plugin is a single folder inside the plugin directory of the application, whic
 A plugin can have multiple types and thus multiple objects.
 
 ## Meta data
-The meta data is formed by a json, which holds multiple json objects. It must always have a 'plugin' object, which needs to have the following fields "name", "author", "version" and "description". 
+The meta data is formed by a json, which holds multiple json objects. It must always have a 'plugin' object, which needs to have the following fields: "name", "author", "version" and "description". 
 Example:
 
     "plugin": 
