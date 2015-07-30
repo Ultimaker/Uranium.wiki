@@ -1,16 +1,32 @@
 Uranium uses json files for the settings. This document goes into further detail how they can be used.
 
-The base of a machine is an (unnamed json object) that can have the following properties;
-"visible" -> Boolean if the machine should be shown in the machine selection
-"machine_settings" -> Object with settings that are machine specific and can not be changed in the user interface. It can be used for things as machine size.
-"categories" -> Object with setting categories
+**Machine**
 
-Categories
-These JSON objects have the following properties:
-"label" -> String that contains the human readable name of the category
-"visible" -> Boolean if the category should be visible by default
-"icon" -> String that contains the icon name to be used. The software wil automatically try to open /resources/themes/[applicationname]/icons/[icon].svg
-"settings" -> Object with settings
+Name | Type |  Optional | Description
+--- | --- | --- | ---
+visible | Bool | True | Should the machine be shown in machine selection. Default is True
+machine_settings | Object | True | Contains settings that are machine specific and cna not be changed by the user.
+categories | Object | True | Object that contains categories
 
-Setting
-"label" -> String that contains the human readable name of the setting
+
+**Category**
+
+These JSON objects have the following properties
+
+Name | Type |  Optional | Description
+--- | --- | --- | ---
+label | String | false | Human readable name for the category. 
+visible | Bool | true | Is the category enabled by default.
+icon | String | true | The icon name to be used. The software wil automatically try to open /resources/themes/[applicationname]/icons/[icon].svg
+settings | Object | false | Object with settings. 
+
+
+**Setting**
+
+A single setting.
+
+Name | Type |  Optional | Description
+--- | --- | --- | ---
+label | String | false | Human readable name for the setting. 
+visible | Bool | true | Is the setting enabled by default.
+
