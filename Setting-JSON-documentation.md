@@ -27,6 +27,17 @@ A single setting.
 
 Name | Type |  Optional | Description
 --- | --- | --- | ---
-label | String | false | Human readable name for the setting. 
+label | String | false | Human readable name for the setting.
+description | String | true | Description of the setting.  
 visible | Bool | true | Is the setting enabled by default.
+children | Object | true | Object containing settings. 
+unit | String | true | Unit to be displayed for this setting.
+type | enum | false | Type of the setting. Must be 'enum', 'float', 'boolean' or 'int'
+default |  | false | The default value of the setting.
+inherit_function | python script | true | Script that is executed by eval to calculate the value of this setting.
+min_value | float / int | true | If the entered value is lower than this value give an error.
+min_value_warning | float / int| true | If the entered value is lower than this value give a warning.
+max_value | float / int | true | If the entered value is higher than this value give an error.
+max_value_warning | float / int | true | If the entered value is higher than this value give a warning.
+active_if | Object | True | JSON object with "setting" and "value" field which ensures that this object is only active when the specified setting has the specified value. Intended to be used with setting enums.
 
