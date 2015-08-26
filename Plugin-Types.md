@@ -13,6 +13,11 @@ A number of objects can be inside this JSON which provides certain meta data.
 'plugin' -> General meta data of the plugin. Can contain name, author, version and description.
 
 # Plugin Types
+## Output devices
+Output devices are ways to get data out of the application. Examples of these are LocalOutputDevice, which saves data to (local) files. 
+
+Important to know is that output devices need to be registered with the OutputDeviceManager and are required to implement a requestWrite function (that accepts a node as parameter). If the user decides that a certain file needs to be saved / writen somewhere, the requestWrite of the active output device is called.  
+
 ## Views
 Views are responsible for displaying Scene information to the user. An example of this type is the MeshView, which displays all mesh data in the scene as polygon objects. It is also capable of highlighting overhang (based on preferences).
 
