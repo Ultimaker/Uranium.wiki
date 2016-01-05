@@ -51,10 +51,6 @@ The backend uses sockets to communicate with the executable and is assumed to us
 Loggers are plugin types that handle the logging events of the GUI. Uranium has two logging plugins; ConsoleLogging and FileLogging. The logging has 4 types of verbosity; "e" (error) , "i"(info), "d"(debug) and "w"(warning).
 The reason why this is done with plugins is to enable easy dis/enabling of logging and the potential to add remote logging if this is required in a later stage.
 
-## Storage device
-Here be dragons at the moment. Currently kinda hardcoded, this will undergo changes in the future.
-
-
 ## Mesh Handlers
 In most cases if you want to support a new file type, you will need to use 2 plugins; one for writing, the other for reading. 
 
