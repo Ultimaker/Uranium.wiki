@@ -3,7 +3,7 @@ This tutorial will walk you through all the steps to required to write a basic p
 # The basics
 Uranium has an extensive plugin system that enables third party developers to add new features to applications created with it. Some of the basic functionality (such as loading stl files, logging, etc) of Uranium is already a plugin.
 
-A plugin is a single folder inside the plugin directory of the application, which must contain a __init__.py file, which in turn must contain both a `getMetaData()` and a `register(app)` function. The get metaData must return a JSON dict. The register function is called by the application when it tries to enable the plugin. It is assumed to return a dict with types (strings) paired to objects. 
+A plugin is a single folder inside the plugin directory of the application, which must contain a `__init__.py` file, which in turn must contain both a `getMetaData()` and a `register(app)` function. The get metaData must return a JSON dict. The register function is called by the application when it tries to enable the plugin. It is assumed to return a dict with types (strings) paired to objects. 
 
 A plugin can have multiple types and thus multiple objects.
 
