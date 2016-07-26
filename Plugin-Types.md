@@ -8,7 +8,7 @@ Plugin translation can be done by using:
     i18n_catalog.i18nc(translation_hint, text_to_be_translated)
 
 ### Meta data
-All plugins must have meta data, which is read from the __init__.py file of the plugin. Uranium assumes that there is a getMetaData() function for each plugin which returns a JSON dict. 
+All plugins must have meta data, which is read from the `__init__.py` file of the plugin. Uranium assumes that there is a getMetaData() function for each plugin which returns a JSON dict. 
 A number of objects can be inside this JSON which provides certain meta data.
 'plugin' -> General meta data of the plugin. Can contain name, author, version and description.
 
