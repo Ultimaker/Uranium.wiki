@@ -8,7 +8,7 @@ A plugin is a single folder inside the plugin directory of the application, whic
 A plugin can have multiple types and thus multiple objects.
 
 ## Meta data
-The meta data is formed by a json, which holds multiple json objects. It must always have a 'plugin' object, which needs to have the following fields: "name", "author", "version" and "description". 
+The meta data is formed by a json, which holds multiple json objects. It must always have a 'plugin' object, which needs to have the following fields: "name", "author", "version", "description" and "supported_sdk_versions" (or the deprecated "api"). 
 Example:
 
     "plugin": 
@@ -16,10 +16,11 @@ Example:
         "name": "Hello world",
         "author": "John Doe",
         "version": "0.1",
-        "description": "This is my first plugin!"
+        "description": "This is my first plugin!",
+        "supported_sdk_versions": ["6.0.0"]
     }
 
-Apart from that, every type returned by register can also have its own object in the meta data. For instance, if the plugin is a view, the meta data can have a "view" object, which can have fields such as "name", "view_panel" and "visible".
+Apart from that, every type returned by register can also have its own object in the metadata. For instance, if the plugin is a view, the metadata can have a "view" object, which can have fields such as "name", "view_panel" and "visible".
 
     "view": 
     {
@@ -35,11 +36,11 @@ If we continue with our hello world example, which at least needs to have a view
         return { "view": HelloWorldView() }
 
 ## Translation
-Uranium has a built in translation system. It is possible for plugins to register the strings that they use, so they can be translated. 
+Uranium has a built-in translation system. It is possible for plugins to register the strings that they use, so they can be translated. 
 
     from UM.i18n import i18nCatalog
     i18n_catalog = i18nCatalog('plugins')
     print(i18n_catalog.i18n("Hello world!"))
     print(i18n_catalog.i18nc("Hello world text", "Hello World!"))
 
-This can and should also be used in the meta data of plugins. Types do not need to be registered in such a way, as this information is not directly exposed to the user.
+This can and should also be used in the metadata of plugins. Types do not need to be registered in such a way, as this information is not directly exposed to the user.
