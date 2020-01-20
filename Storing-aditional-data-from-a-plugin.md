@@ -36,5 +36,21 @@ preferences.setValue("yourPluginNamespace/preferenceThatStoresNumber", "whatever
 
 The preferences object also has a signal that emits on change. This can be useful if there are multiple parts in a plugin that have behavior which depends on what is in the preferences. This signal `preferenceChanged` is emitted on every change with the full key of the changed preference as it's parameter. 
 
+## WorkspaceMetadata
+See also https://github.com/Ultimaker/Uranium/blob/master/UM/Workspace/WorkspaceMetadataStorage.py
 
+The workspace metadata is, as the name already implies, extra data that will be stored together with the workspace / project. This data will be cleared when a new project is started (`QtApplication.getInstance().resetWorkspace()`) and overridden when a new project is loaded. As such, only data that is explicitly part of the given workspace should be stored here.
+
+```python3
+workspace_storage = Application.getInstance().getWorkspaceMetadataStorage()
+workspace_storage.setEntryToStore("namespace", "value_identifier", 12)
+workspace_storage.setEntryToStore("namespace", "value_identifier_2", {"nested_value_identifier": 12})
+workspace_storage.setEntryToStore("namespace", "value_identifier_3", "zomg")
+```
+
+If a workspace has finished loading (As indicated by the `workspaceLoaded` signal of the `Application`) and your plugin might want to retrieve some data, you can do the following:
+```python3
+workspace_storage = Application.getInstance().getWorkspaceMetadataStorage()
+stored_ data = workspace_storage.getPluginMetadata("namespace")
+```
 
