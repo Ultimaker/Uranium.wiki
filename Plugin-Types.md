@@ -1,11 +1,13 @@
-Uranium has a number of different plugin types. This page tries to give a short summary what these mean and how they need to be used.
+Uranium has a number of different plugin types. This page tries to give a short summary of what these mean and how they need to be used.
 
 ### Translation
 Plugin translation can be done by using:
 
-    from UM.i18n import i18nCatalog
-    i18n_catalog = i18nCatalog("uranium") #can also be "cura" or any other type.
-    i18n_catalog.i18nc(translation_hint, text_to_be_translated)
+```python3
+from UM.i18n import i18nCatalog
+i18n_catalog = i18nCatalog("uranium")  # Can also be "cura" or any other type.
+i18n_catalog.i18nc(translation_hint, text_to_be_translated)
+```
 
 ### Meta data
 All plugins must have meta data, which is read from the `__init__.py` file of the plugin. Uranium assumes that there is a getMetaData() function for each plugin which returns a JSON dict. 
@@ -29,19 +31,22 @@ Tools are plugins that enable the user to modify data in the scene. Good example
 Tools can be active as three different kinds; Camera tools, Selection tool and Active tool. Events are passed to the different tools in order (Camera tool will receive any event first. If it does not handle it or there is no Camera tool it will be passed to the selection tool and so forth).
 
 The following meta data options are available for tools:
-
-    "tool": {
-            "name": "tool name",
-            "description":"Description of tool",
-            "icon": "icon for tool",
-            "tool_panel": "QML file with extra options (optional)"
-    }
+```json
+ "tool": {
+    "name": "tool name",
+    "description":"Description of tool",
+    "icon": "icon for tool",
+    "tool_panel": "QML file with extra options (optional)"
+}
+```
 
 ## Extentions
 Extentions are plugins that enable certain operations that are not quite tools but do require some form of user action to be activated. A good example of this is the UpdateChecker plugin. Although it does automatically check for a new version, it requires user action before a new version is downloaded. Extensions are able to add menu items to the extensions dropdown menu in the top bar. Note that a single extension can add multiple items, which are grouped by the name of the extension that added them. 
 You can add a new option to the menu by using:
 
-    self.addMenuItem(text_of_menu_item, function_that_is_activated)
+```python3
+self.addMenuItem(text_of_menu_item, function_that_is_activated)
+```
 
 ## Backend
 Only a single backend plugin should be active at any given time. The backend plugin is responsible for all communication of uranium with a stand alone service that does "the heavy lifting". In the case of Cura, this is the CuraEngine, which is responsible for the slicing of objects.
@@ -56,14 +61,14 @@ In most cases if you want to support a new file type, you will need to use 2 plu
 
 ### Mesh writer
 Writes a single extension type to file. Must implement:
-
-    def write(self, file_name, storage_device, mesh_data)
-
+```python3
+def write(self, file_name, storage_device, mesh_data)
+```
 As mentioned in the storage device section, this is hardcoded to be local for the moment.
 
 ### Mesh reader
 Loads a single extension type from file. Must implement:
-
-    read(self, file_name, storage_device):
-
+```python3
+def read(self, file_name, storage_device):
+```
 As mentioned in the storage device section, this is hardcoded to be local for the moment.
