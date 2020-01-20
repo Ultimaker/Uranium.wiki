@@ -3,7 +3,7 @@ Certain plugins might have the need to store (and retrieve) additional informati
 ## Preferences
 See also: https://github.com/Ultimaker/Uranium/blob/master/UM/Preferences.py
 
-Preferences are application-based settings that are saved for future use. Typical preferences would be window size, standard machine or default behavior for certain user interaction ("Always", "Never", "Ask").
+Preferences are application-based settings that are saved for future use. Typical preferences would be window size, standard machine or default behavior for certain user interaction ("Always", "Never", "Ask"). There is no need to worry if the preferences are correctly stored to file since this is already handled by the application. 
 
 A preference first needs to be registered before it can be used. This is usually done in the initialization of your plugin object. Registering a preference also sets the default value of that preference. If the preference has never been added, it will be added with the default value. If the stored preference ever mentions a different value, that value is used instead. 
 
