@@ -41,6 +41,8 @@ See also https://github.com/Ultimaker/Uranium/blob/master/UM/Workspace/Workspace
 
 The workspace metadata is, as the name already implies, extra data that will be stored together with the workspace / project. This data will be cleared when a new project is started (`QtApplication.getInstance().resetWorkspace()`) and overridden when a new project is loaded. As such, only data that is explicitly part of the given workspace should be stored here.
 
+Note; Clearing the build plate will _not_ reset this data. 
+
 ```python3
 metadata_storage = Application.getInstance().getWorkspaceMetadataStorage()
 metadata_storage.setEntryToStore("namespace", "value_identifier", 12)
