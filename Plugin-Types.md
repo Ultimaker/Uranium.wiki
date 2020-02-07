@@ -62,7 +62,7 @@ In most cases, if you want to support a new file type, you will need to use 2 pl
 ### Mesh writer
 Writes a single extension type to file. Must implement:
 ```python3
-def write(self, file_name, storage_device, mesh_data)
+def write(self, stream, nodes: List[SceneNode], mode = FileWriter.OutputMode.BinaryMode):
 ```
 As mentioned in the storage device section, this is hardcoded to be local for the moment.
 
