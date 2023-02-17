@@ -1,5 +1,6 @@
 This tutorial will walk you through all the steps to required to write a basic plugin. It assumes that you've already installed Uranium with a working application layer (such as Cura).
 
+If you want to create a Cura plugin you can find more information [here](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages).
 # The basics
 Uranium has an extensive plugin system that enables third party developers to add new features to applications created with it. Some of the basic functionality (such as loading stl files, logging, etc) of Uranium is already a plugin.
 
