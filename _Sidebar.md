@@ -1,6 +1,5 @@
 # Navigation
 
-* [Getting Started]()
 * Core Development
   * [Project Overview](https://github.com/Ultimaker/Uranium/wiki/Project-Overview)
   * [Running from source](https://github.com/Ultimaker/Uranium/wiki/Building-And-Developing.md)
