@@ -2,7 +2,7 @@
 
 * Core Development
   * [Project Overview](https://github.com/Ultimaker/Uranium/wiki/Project-Overview)
-  * [Running from source](https://github.com/Ultimaker/Uranium/wiki/Building-And-Developing.md)
+  * [Running from source](https://github.com/Ultimaker/Uranium/wiki/Building-And-Developing)
   * [Rendering](https://github.com/Ultimaker/Uranium/wiki/Rendering)
   * [Translations](https://github.com/Ultimaker/Uranium/wiki/Translations)
   * [Packaging](https://github.com/Ultimaker/Uranium/wiki/Packaging)
