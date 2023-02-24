@@ -9,7 +9,7 @@ implement a lot of UI bits for the applications.
 Core
 ----
 
-The %Core module is formed of base classes and central objects relevant
+The Core module is formed of base classes and central objects relevant
 to all applications. Primary among these are the [PluginRegistry] and
 [Application] classes. The Application class is the central object of any
 application. Its primary function is providing a central access point
@@ -34,59 +34,54 @@ base class for devices providing input to tools and/or view and should be
 subclassed by plugins that want to provide custom input devices. [Logger] is
 a base class for classes that log to a certain output. These can be
 subclassed by plugins to provide alternative logging capabilities.
-[StorageDevice] provides an abstraction around file opening and closing, it
+[OutputDevice] provides an abstraction around file opening and closing, it
 should be subclassed by plugins that want to do things like provide file
 uploading. Finally, [Tool] is the base class for any tool that operates on
 the scene.
 
-[PluginRegistry]: \ref Cura#PluginRegistry#PluginRegistry
-[Application]:    \ref Cura#Application#Application
-[Signal]:         \ref Cura#Signal#Signal
-[Controller]:     \ref Cura#Controller#Controller
-[Event]:          \ref Cura#Event#Event
-[InputDevice]:    \ref Cura#InputDevice#InputDevice
-[Logger]:         \ref Cura#Logger#Logger
-[StorageDevice]:  \ref Cura#StorageDevice#StorageDevice
-[Tool]:           \ref Cura#Tool#Tool
-[plugins]:        plugins.md
+[PluginRegistry]: https://github.com/Ultimaker/Uranium/blob/main/UM/PluginRegistry.py
+[Application]: https://github.com/Ultimaker/Uranium/blob/main/UM/Application.py
+[Signal]: https://github.com/Ultimaker/Uranium/blob/main/UM/Signal.py
+[Controller]: https://github.com/Ultimaker/Uranium/blob/main/UM/Controller.py
+[Event]: https://github.com/Ultimaker/Uranium/blob/main/UM/Event.py
+[InputDevice]: https://github.com/Ultimaker/Uranium/blob/main/UM/InputDevice.py
+[Logger]: https://github.com/Ultimaker/Uranium/blob/main/UM/Logger.py
+[OutputDevice]: https://github.com/Ultimaker/Uranium/blob/main/UM/OutputDevice/OutputDevice.py
+[Tool]: https://github.com/Ultimaker/Uranium/blob/main/UM/Tool.py
+[plugins]: https://github.com/Ultimaker/Uranium/wiki/Plugins
 
 Backend
 -------
 
-The %Backend module provides classes for communication with external applications in order to process data.  
+The [Backend](https://github.com/Ultimaker/Uranium/tree/main/UM/Backend) module provides classes for communication with external applications in order to process data.  
 For example communicating with CuraEngine for slicing.
 
 The [Backend] class  is the primary class to facilitate this functionality.
 It provides an abstract base that should be subclassed by plugins that want to provide backend functionality. 
-The backend class provides a list of the commands that are supported by that backend. 
-
-The [Command] class encapsulates these commands and provides the actual implementation of the command in its
-`send()` and `receive()` methods. The commands talk to the actual backend
-application over a local TCP socket that is provided by the [Socket] class. 
+The backend class provides a list of the commands that are supported by that backend.
 
 The [Socket] class creates a system socket that is used for the communication with the backend. 
 The Command objects are responsible for serialising and deserialising the actual data sent over this socket.
 
-[Backend]: \ref Cura#Backend#Backend#Backend
-[Command]: \ref Cura#Backend#Command#Command
-[Socket]:  \ref Cura#Backend#Socket#Socket
+[Backend]: https://github.com/Ultimaker/Uranium/blob/main/UM/Backend/Backend.py
+[Socket]:  https://github.com/Ultimaker/Uranium/blob/main/UM/Backend/SignalSocket.py
 
 Math
 ----
 
-The %Math module provides classes for dealing with linear algebra. It
+The [Math](https://github.com/Ultimaker/Uranium/tree/main/UM/Math) module provides classes for dealing with linear algebra. It
 includes a [Matrix], [Vector] and [Quaternion] class that are based on Numpy
 arrays and implement basic 4x4 affine transformation logic. These are
 primarily used by SceneNode and related objects for their transformations.
 
-[Matrix]:     \ref Cura#Math#Matrix#Matrix
-[Vector]:     \ref Cura#Math#Vector#Vector
-[Quaternion]: \ref Cura#Math#Quaternion#Quaternion
+[Matrix]:     https://github.com/Ultimaker/Uranium/blob/main/UM/Math/Matrix.py
+[Vector]:     https://github.com/Ultimaker/Uranium/blob/main/UM/Math/Vector.py
+[Quaternion]: https://github.com/Ultimaker/Uranium/blob/main/UM/Math/Quaternion.py
 
 MeshHandling
 ------------
 
-The %MeshHandling module provides several classes for dealing with mesh data.
+The [Mesh](https://github.com/Ultimaker/Uranium/tree/main/UM/Mesh) module provides several classes for dealing with mesh data.
 The primary class for this module is [MeshFileHandler], which gets created by
 the Application object and provides read and write capabilities for meshes. It
 uses a list of [MeshReader] and [MeshWriter] objects that implement the actual
@@ -94,62 +89,43 @@ mesh reading and writing logic. These two classes should be subclassed by plugin
 that want to provide suport for reading and or writing a certain mesh format.
 
 When reading a mesh, the MeshFileHandler returns a [MeshData] object which is the
-internal data object for storing mesh data. MeshData consists primarily of a list
-of [Vertex] objects with a list of indices that form the faces of the mesh. It
-also provides convenience methods for dealing with this mesh data.
+internal data object for storing mesh data.
 
-[MeshFileHandler]: \ref Cura#MeshHandling#MeshFileHandler#MeshFileHandler
-[MeshReader]:      \ref Cura#MeshHandling#MeshReader#MeshReader
-[MeshWriter]:      \ref Cura#MeshHandling#MeshWriter#MeshWriter
-[MeshData]:        \ref Cura#MeshHandling#MeshData#MeshData
-[Vertex]:          \ref Cura#MeshHandling#Vertex#Vertex
+[MeshFileHandler]: https://github.com/Ultimaker/Uranium/blob/main/UM/Mesh/MeshFileHandler.py
+[MeshReader]:      https://github.com/Ultimaker/Uranium/blob/main/UM/Mesh/MeshReader.py
+[MeshWriter]:      https://github.com/Ultimaker/Uranium/blob/main/UM/Mesh/MeshWriter.py
+[MeshData]:        https://github.com/Ultimaker/Uranium/blob/main/UM/Mesh/MeshData.py
 
 Scene
 -----
 
-The %Scene module provides classes that handle all the data in the scene. The
+The [Scene](https://github.com/Ultimaker/Uranium/tree/main/UM/Scene) module provides classes that handle all the data in the scene. The
 scene itself is represented by the [Scene] class. The Scene class provides the
 root [SceneNode] object. The SceneNode is a node in a tree of nodes that form
 the scene graph. Each scene node has a transformation and can provide that
 transformation relative to its parents. In addition to the root scene node, the
 Scene class also provides the active [Camera] object.
 
-[Scene]:     \ref Cura#Scene#Scene#Scene
-[SceneNode]: \ref Cura#Scene#SceneNode#SceneNode
-[Camera]:    \ref Cura#Scene#Camera#Camera
+[Scene]:     https://github.com/Ultimaker/Uranium/blob/main/UM/Scene/Scene.py
+[SceneNode]: https://github.com/Ultimaker/Uranium/blob/main/UM/Scene/SceneNode.py
+[Camera]:    https://github.com/Ultimaker/Uranium/blob/main/UM/Scene/Camera.py
 
 Settings
 --------
 
-The %Settings module provides classes for handling machine settings. The [MachineSettings]
-class provides a central object to read and write all settings related to a machine.
-It provides a list of [SettingsCategory] objects. Each settings category then provides
-a tree of [Setting] objects that are used to represent the settings of the machine.
-The leaves of this tree represent more detailed settings, for example, a "Speed" setting
-could have a "Wall Speed" and an "Infill Speed" setting as children. The MachineSettings
-class can load this tree structure from a JSON file and also store the values in an ini
-file.
-
-The Validators submodule of the settings module provides several classes that are used
-to validate settings. These validators are created by the MachineSettings object as
-specified in the JSON it loads. They are supplied with an error range, a warning range
-and a safe range.
-
-[MachineSettings]:  \ref Cura#Settings#MachineSettings#MachineSettings
-[SettingsCategory]: \ref Cura#Settings#SettingsCategory#SettingsCategory
-[Setting]:          \ref Cura#Settings#Setting#Setting
+The [Settings](https://github.com/Ultimaker/Uranium/tree/main/UM/Settings) module provides classes for handling machine settings.
 
 View
 ----
 
-The %View module contains base classes for views and renderers. Plugins that want
+The [View](https://github.com/Ultimaker/Uranium/tree/main/UM/View) module contains base classes for views and renderers. Plugins that want
 to provide a view should subclass the [View] class. The view class controls the
 complete rendering path and should decide how everything is rendered. It should
 make use of the renderer provided by the application to render the scene. The
 [Renderer] is created by the application and abstracts the underlying graphics API.
 
-[View]:     \ref Cura#View#View#View
-[Renderer]: \ref Cura#View#Renderer#Renderer
+[View]:     https://github.com/Ultimaker/Uranium/blob/main/UM/View/View.py
+[Renderer]: https://github.com/Ultimaker/Uranium/blob/main/UM/View/Renderer.py
 
 Toolkit Specifics
 -----------------

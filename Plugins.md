@@ -1,5 +1,4 @@
-Plugins in Uranium
-==================
+# Plugins in Uranium
 
 The PluginRegistry class is responsible for loading plugins and their
 metadata. Plugins are expected to be Python modules with an `__init__.py`
@@ -14,8 +13,8 @@ This image shows a schematic overview of how Uranium uses plugins. In this case,
 
 
 
-Plugin Metadata
----------------
+# Plugin Metadata
+
 The `getMetaData()` function should return a dictionary object containing metadata
 for the plugin. The contents of this dictionary are dependent on the plugin types
 the plugin wishes to register. Each key in the dictionary should correspond to a
@@ -39,8 +38,7 @@ should provide information about who created the plugin. The description should
 provide a short description about what the plugin does. Finally, the version field
 should provide a user-visible version string so new versions can be distinguished.
 
-Plugin Types
-------------
+# Plugin Types
 
 Plugin types are registered using the `addType()` method of PluginRegistry. Please
 see that method for more information on how to add plugin types. Uranium defines a
@@ -62,7 +60,7 @@ distinguish one set of metadata from another.
 - extension
 - backend
 
-=== Mesh Reader
+### Mesh Reader
 
 Mesh reader plugins provide functionality to read certain file formats. They are used
 when a user tries to open a file through an open file dialog or similar method. Mesh
@@ -74,7 +72,7 @@ description provides a human-readable description of the file format. Note that 
 description should be short enough to fit in the file type combo box of an open file
 dialog.
 
-=== Mesh Writer
+### Mesh Writer
 
 Mesh writer plugins provide functionality to write certain file formats. They are used
 when an application needs to write mesh files. One example is when saving through a file
@@ -91,29 +89,29 @@ one of the values from MeshWriter.OutputMode. Currently, these are either TextMo
 BinaryMode. This entry determines in what way the output stream passed to the plugin
 is opened.
 
-=== Logger
+### Logger
 
 Logger plugins provide logging output functionality, such as writing log information to
 a file. These require no special metadata.
 
-=== Output Device
+### Output Device
 
 Output device plugins provide a factory object that creates a certain type of output
 device. They require no special metadata.
 
-=== Tool
+### Tool
 
-=== View
+### View
 
-=== Extension
+### Extension
 
-=== Backend
+### Backend
 
 
 Example Plugin Metadata
 -----------------------
 
-'''
+````
 {
     "plugin":
     {
@@ -140,4 +138,4 @@ Example Plugin Metadata
         }
     ]
 }
-'''
+```
