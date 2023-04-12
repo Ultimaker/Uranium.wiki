@@ -31,17 +31,17 @@ If you have never used it read their **[Documentation][Conan Docs]** which <br>i
 
 
 -   Visual Studio with MSVC 2019+
- 
 
+ 
 ### ![Badge Ubuntu]   ![Badge Debian]   ![Badge Arch]   ![Badge Manjaro]
 
 -   autoreconf
 -   glibc 2.28+
 -   gcc-9+
 
-
-
 ### ![Badge MacOS]
+
+***
 
 **M1 Mac** *users have to follow the build* *instructions using a **Rossetta** terminal.*
 
@@ -52,19 +52,17 @@ If you have never used it read their **[Documentation][Conan Docs]** which <br>i
 -   automake
 -   altool
 
-
-
 # Building
 ## Configuring Conan
 
 ```shell
-pip install conan --upgrade
+pip install conan==1.56
 conan config install https://github.com/ultimaker/conan-config.git
 conan profile new default --detect --force
 ```
 
 Community developers would have to remove the <br>
-Conan cura repository because it requires credentials. 
+Conan Cura repository because it requires credentials. 
 
 Ultimaker developers need to request an <br>
 account for our JFrog Artifactory server at IT.
@@ -160,7 +158,6 @@ conan install .     \
 [Button Building]: https://img.shields.io/badge/Building-629944?style=for-the-badge&logoColor=white&logo=CurseForge
 
 
-
 <!----------------------------------------------------------------------------->
 
 [Cura From Source]: https://github.com/Ultimaker/Cura/wiki/Getting-Started
@@ -175,5 +172,3 @@ conan install .     \
 [Badge Ubuntu]: https://img.shields.io/badge/Ubuntu-b44019.svg?style=for-the-badge&labelColor=E95420&logoColor=white&logo=Ubuntu
 [Badge Arch]: https://img.shields.io/badge/Arch-116b98.svg?style=for-the-badge&labelColor=1793D1&logoColor=white&logo=ArchLinux
 [Badge MacOS]: https://img.shields.io/badge/MacOS-10.15+-666666.svg?style=for-the-badge&labelColor=7d7d7d&logoColor=white&logo=Apple
-
-
